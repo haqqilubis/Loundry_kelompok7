@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan - JLF & Co. Laundry</title>
+    
+    <script>
+        const namaUser = localStorage.getItem('namaUserLoggedIn');
+        if (!namaUser) {
+            alert('Anda harus login terlebih dahulu untuk mengakses halaman ini.');
+            window.location.href = 'akun.html';
+        }
+    </script>
+    <style>
+        /* =================================
+           KODE CSS DASAR
+           ================================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
+        .btn-primary { background-color: #007bff; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; transition: background-color 0.3s ease; }
+        .btn-primary:hover { background-color: #0056b3; }
+        header { background-color: #ffffff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 0; width: 100%; z-index: 1000; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; }
+        nav .logo h1 { color: #007bff; font-size: 1.8rem; }
+        nav ul { list-style: none; display: flex; align-items: center; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a { text-decoration: none; color: #555; font-weight: bold; font-size: 1rem; transition: color 0.3s ease; }
+        nav ul li a:hover, nav ul li a.active { color: #007bff; }
+        nav .logo { display: flex;       /* <-- INI KUNCINYA: Membuat item di dalamnya berdampingan */align-items: center; /* <-- Ini membuat gambar & teks sejajar rapi (vertikal) */}
+        nav .logo img { height: 40px;        /* Atur tinggi logo Anda (misal 40px) */width: auto;         /* Biarkan lebar otomatis agar proporsional */margin-right: 10px;  /* Jarak antara gambar dan teks */}
+        main { padding-bottom: 60px; min-height: 80vh; }
+        .page-title { text-align: center; padding: 40px 20px; background-color: #e9ecef; }
+        .page-title h2 { font-size: 2.2rem; color: #333; }
+        
+        /* CSS .content (DIPERBARUI) 
+           Dilebarkan agar muat 3 kartu
+        */
+        .content { 
+            width: 90%; 
+            max-width: 1100px; /* Dilebarkan */
+            margin: 40px auto; 
+            background: none; /* Dihilangkan */
+            padding: 0; /* Dihilangkan */
+            border-radius: 0; /* Dihilangkan */
+            box-shadow: none; /* Dihilangkan */
+        }
+        
+        footer { background-color: #343a40; color: #ffffff; text-align: center; padding: 20px 0; margin-top: 20px; }
+
+
+        /* =================================
+           KODE CSS BARU UNTUK KARTU LAYANAN
+           ================================= */
+        .layanan-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 kolom */
+            gap: 30px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .layanan-card {
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            padding: 30px;
+            text-align: center;
+            display: flex; /* Untuk mendorong tombol ke bawah */
+            flex-direction: column; /* Arah flex */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative; /* Untuk badge */
+            overflow: hidden; /* Untuk badge */
+        }
+
+        .layanan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .layanan-card h3 {
+            color: #007bff;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .deskripsi-paket {
+            color: #777;
+            font-size: 1rem;
+            margin-bottom: 25px;
+            min-height: 40px; /* Jaga ketinggian deskripsi agar sama */
+        }
+
+        .fitur-paket {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+            padding-left: 0; /* Hapus padding bawaan <ul> */
+        }
+
+        .fitur-paket li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .fitur-paket .icon {
+            color: #007bff; /* Biru */
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 10px;
+        }
+
+        /* Style untuk tombol (menggunakan class .btn-primary yg sudah ada) */
+        .layanan-card .btn-primary {
+            width: 100%;
+            margin-top: auto; /* Trik ajaib: dorong tombol ke bawah */
+        }
+
+        /* Style untuk kartu "featured" (Paling Laris) */
+        .layanan-card.featured {
+            border: 2px solid #007bff;
+            transform: scale(1.05); /* Sedikit lebih besar */
+        }
+
+        .layanan-card.featured:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+        
+        .badge-populer {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: #007bff;
+            color: white;
+            padding: 5px 30px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transform: rotate(45deg) translate(25%, -20px);
+            transform-origin: top right;
+            width: 150px;
+        }
+
+
+        /* =================================
+           KODE RESPONSIVE (DIPERBARUI)
+           ================================= */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; align-items: flex-start; padding: 15px 20px; }
+            nav ul { flex-direction: column; width: 100%; margin-top: 15px; }
+            nav ul li { margin: 10px 0; width: 100%; text-align: left; }
+            nav ul li a.btn-primary { display: block; text-align: center; }
+            
+            /* Kembalikan .content ke setelan awal di mobile */
+            .content { 
+                width: 95%; 
+                margin: 20px auto; 
+                padding: 20px; 
+                background-color: #ffffff; /* Kembalikan background */
+                box-shadow: 0 2px 10px rgba(0,0,0,0.05); /* Kembalikan shadow */
+                border-radius: 8px; /* Kembalikan radius */
+            }
+
+            /* CSS BARU untuk mobile */
+            .layanan-grid {
+                grid-template-columns: 1fr; /* 1 kolom di HP */
+                gap: 20px;
+            }
+
+            .layanan-card.featured {
+                transform: scale(1); /* Matikan efek zoom di HP */
+            }
+
+            .layanan-card {
+                padding: 25px; /* Kurangi padding di HP */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="WhatsApp Image 2025-11-15 at 21.10.40_c9a6f9cf.jpg" alt="Logo JLF & Co. Laundry">
+                <h1>JLF & Co. Laundry</h1>
+            </div>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="layanan.html" class="active">Layanan</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="testimoni.html">Testimoni</a></li>
+                <li><a href="akun.html" id="login-link">Login</a></li>
+                <li><a href="register.html" class="btn-primary" id="register-link">Daftar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-title">
+            <h2>Pesan Orderan Anda</h2>
+            <p>Pilih paket layanan yang paling sesuai untuk Anda.</p>
+        </section>
+        
+        <section class="content">
+            
+            <div class="layanan-grid">
+                
+                <div class="layanan-card">
+                    <h3>Paket Regular</h3>
+                    <p class="deskripsi-paket">Layanan standar kami, bersih, wangi, dan rapi.</p>
+                    <ul class="fitur-paket">
+                        <li><span class="icon">&#10003;</span> Cuci & Kering</li>
+                        <li><span class="icon">&#10003;</span> Setrika Uap</li>
+                        <li><span class="icon">&#10003;</span> Lipat Rapi</li>
+                        <li><span class="icon">&#10003;</span> Selesai 2 Hari</li>
+                    </ul>
+                    <a href="pesanan.html" class="btn-primary">Pesan Regular</a>
+                </div>
+
+                <div class="layanan-card featured"> 
+                    <span class="badge-populer">Paling Laris</span>
+                    <h3>Paket Express</h3>
+                    <p class="deskripsi-paket">Butuh cepat? Selesai di hari yang sama.</p>
+                    <ul class="fitur-paket">
+                        <li><span class="icon">&#10003;</span> Cuci & Kering</li>
+                        <li><span class="icon">&#10003;</span> Setrika Uap</li>
+                        <li><span class="icon">&#10003;</span> Lipat Rapi</li>
+                        <li><span class="icon">&#10003;</span> <strong>Selesai &lt; 8 Jam</strong></li>
+                    </ul>
+                    <a href="pesanan.html" class="btn-primary">Pesan Express</a>
+                </div>
+
+                <div class="layanan-card">
+                    <h3>Paket VIP</h3>
+                    <p class="deskripsi-paket">Perawatan premium untuk pakaian istimewa.</p>
+                    <ul class="fitur-paket">
+                        <li><span class="icon">&#10003;</span> Cuci Satuan</li>
+                        <li><span class="icon">&#10003;</span> Dry Cleaning</li>
+                        <li><span class="icon">&#10003;</span> Antar Jemput Gratis</li>
+                        <li><span class="icon">&#10003;</span> Garansi Wangi 7 Hari</li>
+                    </ul>
+                    <a href="pesanan.html" class="btn-primary">Pesan VIP</a>
+                </div>
+
+            </div>
+        </section>
+        </main>
+
+    <footer>
+        <p>&copy; 2025 JLF & Co. Laundry. Semua Hak Dilindungi.</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>

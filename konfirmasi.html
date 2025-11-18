@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesanan Diterima - JLF & Co. Laundry</title>
+    
+    <script>
+        const namaUser = localStorage.getItem('namaUserLoggedIn');
+        if (!namaUser) {
+            alert('Anda harus login terlebih dahulu untuk mengakses halaman ini.');
+            window.location.href = 'akun.html';
+        }
+    </script>
+    <style>
+        /* =================================
+           KODE CSS DASAR
+           ================================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
+        .btn-primary { background-color: #007bff; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; transition: background-color 0.3s ease; }
+        .btn-primary:hover { background-color: #0056b3; }
+        header { background-color: #ffffff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 0; width: 100%; z-index: 1000; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; }
+        nav .logo h1 { color: #007bff; font-size: 1.8rem; }
+        nav ul { list-style: none; display: flex; align-items: center; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a { text-decoration: none; color: #555; font-weight: bold; font-size: 1rem; transition: color 0.3s ease; }
+        nav ul li a:hover, nav ul li a.active { color: #007bff; }
+        
+        /* =================================
+           CSS UNTUK HAMBURGER
+           ================================= */
+        .hamburger-menu {
+            display: none; cursor: pointer; flex-direction: column; gap: 5px;
+        }
+        .hamburger-menu .bar {
+            width: 28px; height: 3px; background-color: #333; border-radius: 3px; transition: all 0.3s ease-in-out;
+        }
+        .hamburger-menu.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .hamburger-menu.active .bar:nth-child(2) { opacity: 0; }
+        .hamburger-menu.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+        /* =================================
+           CSS HALAMAN KONFIRMASI
+           ================================= */
+        main { padding-bottom: 60px; min-height: 80vh; }
+        .page-title { text-align: center; padding: 40px 20px; background-color: #e9ecef; }
+        .page-title h2 { font-size: 2.2rem; color: #333; }
+        
+        .content { 
+            width: 90%; 
+            max-width: 800px; 
+            margin: 40px auto; 
+            background-color: #ffffff; 
+            padding: 40px; /* Padding lebih besar */
+            border-radius: 8px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+            text-align: center; /* Konten di tengah */
+        }
+
+        /* Ikon Centang (Baru) */
+        .ikon-sukses {
+            font-size: 5rem;
+            color: #28a745; /* Warna hijau sukses */
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        
+        .content h2 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .content p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .content .btn-primary {
+            font-size: 1.1rem;
+            padding: 12px 30px;
+        }
+        
+        footer { background-color: #343a40; color: #ffffff; text-align: center; padding: 20px 0; margin-top: 20px; }
+        
+        /* =================================
+           KODE RESPONSIVE
+           ================================= */
+        @media (max-width: 768px) {
+            .hamburger-menu { display: flex; }
+            nav ul {
+                display: none; flex-direction: column; width: 100%;
+                position: absolute; top: 70px; left: 0;
+                background-color: #ffffff; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                padding: 10px 0;
+            }
+            nav ul.nav-active { display: flex; }
+            nav ul li { margin: 15px 0; width: 100%; text-align: center; }
+            nav ul li a.btn-primary { display: inline-block; width: 80%; text-align: center; }
+            .content { 
+                width: 95%; margin: 20px auto; padding: 30px 20px; 
+            }
+            .ikon-sukses { font-size: 4rem; }
+            .content h2 { font-size: 1.5rem; }
+            .content p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>JLF & Co. Laundry</h1>
+            </div>
+            
+            <ul id="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="layanan.html" class="active">Layanan</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="testimoni.html">Testimoni</a></li>
+                <li><a href="akun.html" id="login-link">Login</a></li>
+                <li><a href="register.html" class="btn-primary" id="register-link">Daftar</a></li>
+            </ul>
+
+            <div class="hamburger-menu" id="hamburger-toggle">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-title">
+            <h2>Pesanan Diterima!</h2>
+        </section>
+        
+        <section class="content">
+            <div class="ikon-sukses">&#10003;</div>
+            <h2>Terima Kasih Atas Pesanan Anda</h2>
+            <p>
+                Pesanan Anda telah berhasil kami catat. Tim kami akan segera
+                menghubungi Anda melalui nomor telepon yang terdaftar untuk
+                konfirmasi jadwal penjemputan.
+            </p>
+            <a href="index.html" class="btn-primary">Kembali ke Beranda</a>
+        </section>
+        </main>
+
+    <footer>
+        <p>&copy; 2025 JLF & Co. Laundry. Semua Hak Dilindungi.</p>
+    </footer>
+    
+    <script src="script.js"></script>
+    
+    </body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pesanan - JLF & Co. Laundry</title>
+    
+    <script>
+        const namaUser = localStorage.getItem('namaUserLoggedIn');
+        if (!namaUser) {
+            alert('Anda harus login terlebih dahulu untuk mengakses halaman ini.');
+            window.location.href = 'akun.html';
+        }
+    </script>
+    <style>
+        /* =================================
+           KODE CSS DASAR
+           ================================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
+        .btn-primary { background-color: #007bff; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; transition: background-color 0.3s ease; }
+        .btn-primary:hover { background-color: #0056b3; }
+        header { background-color: #ffffff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 0; width: 100%; z-index: 1000; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; }
+        nav .logo h1 { color: #007bff; font-size: 1.8rem; }
+        nav ul { list-style: none; display: flex; align-items: center; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a { text-decoration: none; color: #555; font-weight: bold; font-size: 1rem; transition: color 0.3s ease; }
+        nav ul li a:hover, nav ul li a.active { color: #007bff; }
+        main { padding-bottom: 60px; min-height: 80vh; }
+        .page-title { text-align: center; padding: 40px 20px; background-color: #e9ecef; }
+        .page-title h2 { font-size: 2.2rem; color: #333; }
+        
+        /* Style .content standar untuk halaman ini */
+        .content { 
+            width: 90%; 
+            max-width: 800px; 
+            margin: 40px auto; 
+            background-color: #ffffff; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+        }
+
+        /* =================================
+           KODE CSS UNTUK FORMULIR
+           ================================= */
+        .form-layout .form-group { margin-bottom: 20px; }
+        .form-layout label { display: block; margin-bottom: 8px; font-weight: bold; }
+        .form-layout input[type="text"], 
+        .form-layout input[type="tel"],
+        .form-layout input[type="number"],
+        .form-layout select,
+        .form-layout textarea { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #ccc; 
+            border-radius: 5px; 
+            font-size: 1rem;
+            font-family: Arial, sans-serif;
+        }
+        
+        .form-layout textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-layout button { 
+            width: 100%; 
+            padding: 12px; 
+            border: none; 
+            cursor: pointer;
+            /* Menggunakan style .btn-primary */
+            background-color: #007bff;
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .form-layout button:hover {
+             background-color: #0056b3;
+        }
+        
+        footer { background-color: #343a40; color: #ffffff; text-align: center; padding: 20px 0; margin-top: 20px; }
+        
+        /* =================================
+           KODE RESPONSIVE
+           ================================= */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; align-items: flex-start; padding: 15px 20px; }
+            nav ul { flex-direction: column; width: 100%; margin-top: 15px; }
+            nav ul li { margin: 10px 0; width: 100%; text-align: left; }
+            nav ul li a.btn-primary { display: block; text-align: center; }
+            .content { 
+                width: 95%; 
+                margin: 20px auto; 
+                padding: 20px; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>JLF & Co. Laundry</h1>
+            </div>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="layanan.html" class="active">Layanan</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="testimoni.html">Testimoni</a></li>
+                <li><a href="akun.html" id="login-link">Login</a></li>
+                <li><a href="register.html" class="btn-primary" id="register-link">Daftar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-title">
+            <h2>Formulir Pemesanan</h2>
+            <p>Harap isi detail di bawah ini untuk penjemputan.</p>
+        </section>
+        
+        <section class="content">
+            <form class="form-layout" id="form-pesanan">
+                
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap (sesuai akun)</label>
+                    <input type="text" id="pesanan-nama" name="nama" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="telepon">Nomor Telepon Aktif</label>
+                    <input type="tel" id="pesanan-telepon" name="telepon" placeholder="cth: 08123456789" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="alamat">Alamat Lengkap Penjemputan</label>
+                    <textarea id="pesanan-alamat" name="alamat" placeholder="Tuliskan nama jalan, nomor rumah, dan patokan" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="paket">Pilih Paket Layanan</label>
+                    <select id="pilih-paket" name="paket">
+                        <option value="regular">Paket Regular (Selesai 2 Hari)</option>
+                        <option value="express">Paket Express (Selesai < 8 Jam)</option>
+                        <option value="vip">Paket VIP (Perawatan Premium)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="berat">Estimasi Berat (dalam KG)</label>
+                    <input type="number" id="pesanan-berat" name="berat" min="1" placeholder="Minimum 1 KG">
+                </div>
+
+                <div class="form-group">
+                    <label for="catatan">Catatan Tambahan (Opsional)</label>
+                    <textarea id="pesanan-catatan" name="catatan" placeholder="cth: Pakaian putih dipisah, jangan disetrika terlalu licin."></textarea>
+                </div>
+
+                <button type="submit">Kirim Pesanan</button>
+
+            </form>
+        </section>
+        </main>
+
+    <footer>
+        <p>&copy; 2025 JLF & Co. Laundry. Semua Hak Dilindungi.</p>
+    </footer>
+    
+    <script src="script.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ambil parameter URL (misal: ?paket=express)
+            const params = new URLSearchParams(window.location.search);
+            const paket = params.get('paket'); // 'regular', 'express', atau 'vip'
+
+            if (paket) {
+                // Temukan elemen <select>
+                const selectPaket = document.getElementById('pilih-paket');
+                if (selectPaket) {
+                    // Set nilainya
+                    selectPaket.value = paket;
+                }
+            }
+
+            // Logika untuk form submit (simulasi)
+            const formPesanan = document.getElementById('form-pesanan');
+            if(formPesanan) {
+                formPesanan.addEventListener('submit', function(e) {
+                    e.preventDefault(); // Mencegah pengiriman form
+                    alert('Pesanan Anda telah diterima! Tim kami akan segera menghubungi Anda untuk konfirmasi penjemputan.');
+                    // Arahkan kembali ke Beranda
+                    window.location.href = 'konfirmasi.html';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

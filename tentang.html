@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - JLF & Co. Laundry</title>
+    
+    <script>
+        const namaUser = localStorage.getItem('namaUserLoggedIn');
+        if (!namaUser) {
+            alert('Anda harus login terlebih dahulu untuk mengakses halaman ini.');
+            window.location.href = 'akun.html';
+        }
+    </script>
+    <style>
+        /* =================================
+           KODE CSS DASAR
+           ================================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
+        .btn-primary { background-color: #007bff; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; transition: background-color 0.3s ease; }
+        .btn-primary:hover { background-color: #0056b3; }
+        header { background-color: #ffffff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 0; width: 100%; z-index: 1000; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; }
+        nav .logo h1 { color: #007bff; font-size: 1.8rem; }
+        nav ul { list-style: none; display: flex; align-items: center; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a { text-decoration: none; color: #555; font-weight: bold; font-size: 1rem; transition: color 0.3s ease; }
+        nav ul li a:hover, nav ul li a.active { color: #007bff; }
+        nav .logo { display: flex;       /* <-- INI KUNCINYA: Membuat item di dalamnya berdampingan */align-items: center; /* <-- Ini membuat gambar & teks sejajar rapi (vertikal) */}
+        nav .logo img { height: 40px;        /* Atur tinggi logo Anda (misal 40px) */width: auto;         /* Biarkan lebar otomatis agar proporsional */margin-right: 10px;  /* Jarak antara gambar dan teks */}
+        main { padding-bottom: 60px; min-height: 80vh; }
+        .page-title { text-align: center; padding: 40px 20px; background-color: #e9ecef; }
+        .page-title h2 { font-size: 2.2rem; color: #333; }
+        
+        /* Style .content standar untuk halaman ini */
+        .content { 
+            width: 90%; 
+            max-width: 800px; 
+            margin: 40px auto; 
+            background-color: #ffffff; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+        }
+        
+        footer { background-color: #343a40; color: #ffffff; text-align: center; padding: 20px 0; margin-top: 20px; }
+        
+        /* =================================
+           KODE RESPONSIVE
+           ================================= */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; align-items: flex-start; padding: 15px 20px; }
+            nav ul { flex-direction: column; width: 100%; margin-top: 15px; }
+            nav ul li { margin: 10px 0; width: 100%; text-align: left; }
+            nav ul li a.btn-primary { display: block; text-align: center; }
+            .content { 
+                width: 95%; 
+                margin: 20px auto; 
+                padding: 20px; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="WhatsApp Image 2025-11-15 at 21.10.40_c9a6f9cf.jpg" alt="Logo JLF & Co. Laundry">
+                <h1>JLF & Co. Laundry</h1>
+            </div>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="layanan.html">Layanan</a></li>
+                <li><a href="tentang.html" class="active">Tentang Kami</a></li>
+                <li><a href="testimoni.html">Testimoni</a></li>
+                <li><a href="akun.html" id="login-link">Login</a></li>
+                <li><a href="register.html" class="btn-primary" id="register-link">Daftar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-title">
+            <h2>Tentang JLF & Co. Laundry</h2>
+        </section>
+        
+        <section class="content">
+            <h3>Misi Kami: "Standar Kebersihan Raja"</h3>
+            <p>JLF & Co. Laundry didirikan dengan satu keyakinan sederhana: setiap orang berhak mendapatkan kebersihan pakaian dengan kualitas terbaik, layaknya seorang raja. Kami bukan sekadar mencuci pakaian; kami merawatnya.</p>
+            <br>
+            <p>Dengan menggunakan teknologi terkini, deterjen ramah lingkungan, dan tim profesional yang teliti, kami memastikan setiap helai kain yang Anda percayakan kepada kami kembali dalam kondisi sempurna—bersih, wangi, dan rapi.</p>
+            
+            <br>
+            <h3>Mengapa Memilih Kami?</h3>
+            <p>Kami memahami bahwa waktu Anda berharga. Oleh karena itu, kami menyediakan layanan antar-jemput yang cepat dan sistem pelacakan pesanan secara online agar Anda dapat memantau status cucian Anda kapan saja.</p>
+        </section>
+        </main>
+
+    <footer>
+        <p>&copy; 2025 JLF & Co. Laundry. Semua Hak Dilindungi.</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>

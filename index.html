@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JLF & Co. Laundry - Standar Kebersihan Raja</title>
+
+    <script>
+        const namaUser = localStorage.getItem('namaUserLoggedIn');
+        if (!namaUser) {
+            alert('Anda harus login terlebih dahulu untuk mengakses halaman ini.');
+            window.location.href = 'akun.html';
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="WhatsApp Image 2025-11-15 at 21.10.40_c9a6f9cf.jpg" alt="Logo JLF & Co. Laundry">
+                <h1>JLF & Co. Laundry</h1>
+            </div>
+            
+            <ul id="nav-links">
+                <li><a href="index.html" class="active">Beranda</a></li>
+                <li><a href="layanan.html">Layanan</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="testimoni.html">Testimoni</a></li>
+                <li><a href="akun.html" id="login-link">Login</a></li>
+                <li><a href="register.html" class="btn-primary" id="register-link">Daftar</a></li>
+            </ul>
+
+            <div class="hamburger-menu" id="hamburger-toggle">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="slider-container">
+            <div class="slide active">
+                <img src="image.png" alt="Ruang Laundry">
+                <div class="slide-content">
+                    <h2 id="salam-selamat-datang">Selamat Datang di JLF & Co.</h2>
+                    <p>Pakaian bersih, hidup lebih bahagia.</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="il_1588xN.1966663171_tfn4.webp" alt="Pakaian Bersih">
+                <div class="slide-content">
+                    <h2>"Standar Kebersihan Raja"</h2>
+                    <p>Kami merawat pakaian Anda dengan kualitas terbaik.</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="Pick-Drop-Service-Poster-2.jpg" alt="Layanan Antar Jemput">
+                <div class="slide-content">
+                    <h2>Layanan Antar Jemput</h2>
+                    <p>Gratis antar jemput untuk area terdekat. Cek sekarang!</p>
+                </div>
+            </div>
+            <button class="slider-btn prev">&#10094;</button>
+            <button class="slider-btn next">&#10095;</button>
+            <div class="dots-container">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+            </div>
+        </section>
+        
+        <section class="promo-section">
+            <div class="container">
+                <h2>Promo Spesial Kami</h2>
+                <div class="promo-grid">
+                    <div class="promo-card">
+                        <img src="mature-woman-ironing-shirt-on-260nw-2477820021.webp" alt="Promo Cuci Setrika">
+                        <h3>Diskon 20% Cuci Setrika</h3>
+                        <p>Dapatkan diskon 20% untuk layanan cuci setrika di atas 5kg. Khusus member!</p>
+                        <p class="promo-kode">Kode: RAJA BERSIH</p>
+                    </div>
+                    <div class="promo-card">
+                        <img src="happy-delivery-man-carrying-packages-while-walking-down-street_637285-1276.avif" alt="Promo Dry Cleaning">
+                        <h3>Gratis Antar Jemput</h3>
+                        <p>Layanan antar jemput gratis untuk minimal order 3 potong Jas atau Gaun (Dry Cleaning).</p>
+                        <p class="promo-kode">Pesan via Aplikasi</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="order-section">
+            <div class="container">
+                <h2>Siap Merasakan Kebersihan Standar Raja?</h2>
+                <p>Jangan biarkan pakaian kotor menumpuk. Pesan layanan kami sekarang!</p>
+                <a href="layanan.html" class="btn-primary btn-large">Pesan Sekarang</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 JLF & Co. Laundry. Semua Hak Dilindungi.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

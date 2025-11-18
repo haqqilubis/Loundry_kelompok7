@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimoni - JLF & Co. Laundry</title>
+    
+    <script>
+        const namaUser = localStorage.getItem('namaUserLoggedIn');
+        if (!namaUser) {
+            alert('Anda harus login terlebih dahulu untuk mengakses halaman ini.');
+            window.location.href = 'akun.html';
+        }
+    </script>
+    <style>
+        /* =================================
+           KODE CSS DASAR
+           ================================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
+        .btn-primary { background-color: #007bff; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; transition: background-color 0.3s ease; }
+        .btn-primary:hover { background-color: #0056b3; }
+        header { background-color: #ffffff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 0; width: 100%; z-index: 1000; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; }
+        nav .logo h1 { color: #007bff; font-size: 1.8rem; }
+        nav .logo { display: flex;       /* <-- INI KUNCINYA: Membuat item di dalamnya berdampingan */align-items: center; /* <-- Ini membuat gambar & teks sejajar rapi (vertikal) */}
+        nav .logo img { height: 40px;        /* Atur tinggi logo Anda (misal 40px) */width: auto;         /* Biarkan lebar otomatis agar proporsional */margin-right: 10px;  /* Jarak antara gambar dan teks */}
+        nav ul { list-style: none; display: flex; align-items: center; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a { text-decoration: none; color: #555; font-weight: bold; font-size: 1rem; transition: color 0.3s ease; }
+        nav ul li a:hover, nav ul li a.active { color: #007bff; }
+        
+        /* =================================
+           CSS BARU UNTUK HAMBURGER
+           ================================= */
+        .hamburger-menu {
+            display: none; /* Sembunyikan di desktop */
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px; /* Jarak antar garis */
+        }
+        .hamburger-menu .bar {
+            width: 28px;
+            height: 3px;
+            background-color: #333;
+            border-radius: 3px;
+            transition: all 0.3s ease-in-out;
+        }
+        .hamburger-menu.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .hamburger-menu.active .bar:nth-child(2) { opacity: 0; }
+        .hamburger-menu.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+        /* =================================
+           CSS HALAMAN TESTIMONI
+           ================================= */
+        main { padding-bottom: 60px; min-height: 80vh; }
+        .page-title { text-align: center; padding: 40px 20px; background-color: #e9ecef; }
+        .page-title h2 { font-size: 2.2rem; color: #333; }
+        
+        .content { 
+            width: 90%; 
+            max-width: 800px; 
+            margin: 40px auto; 
+            background-color: #ffffff; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+        }
+
+        /* Style khusus untuk testimoni */
+        blockquote { 
+            border-left: 5px solid #007bff; 
+            padding-left: 20px; 
+            margin: 30px 0; 
+            font-style: italic; 
+            font-size: 1.1rem; 
+        }
+        blockquote cite { 
+            display: block; 
+            margin-top: 10px; 
+            font-style: normal; 
+            font-weight: bold; 
+            color: #555; 
+        }
+
+        /* =================================
+           CSS BARU UNTUK FORM KOMENTAR
+           ================================= */
+        #form-testimoni-container h3 {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .form-layout .form-group { margin-bottom: 20px; }
+        .form-layout label { display: block; margin-bottom: 8px; font-weight: bold; }
+        .form-layout textarea { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #ccc; 
+            border-radius: 5px; 
+            font-size: 1rem;
+            font-family: Arial, sans-serif;
+            min-height: 120px;
+            resize: vertical;
+        }
+        .form-layout button { 
+            width: 100%; 
+            padding: 12px; 
+            border: none; 
+            cursor: pointer;
+            background-color: #007bff;
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .form-layout button:hover {
+             background-color: #0056b3;
+        }
+        
+        footer { background-color: #343a40; color: #ffffff; text-align: center; padding: 20px 0; margin-top: 20px; }
+        
+        /* =================================
+           KODE RESPONSIVE (DIPERBARUI TOTAL)
+           ================================= */
+        @media (max-width: 768px) {
+            
+            /* Navigasi Mobile (YANG BARU) */
+            .hamburger-menu {
+                display: flex; 
+            }
+            nav ul {
+                display: none; 
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 70px; 
+                left: 0;
+                background-color: #ffffff;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                padding: 10px 0;
+            }
+            nav ul.nav-active {
+                display: flex; 
+            }
+            nav ul li {
+                margin: 15px 0; 
+                width: 100%;
+                text-align: center;
+            }
+            nav ul li a.btn-primary {
+                display: inline-block; 
+                width: 80%;
+                text-align: center;
+            }
+            
+            .content { 
+                width: 95%; 
+                margin: 20px auto; 
+                padding: 20px; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="WhatsApp Image 2025-11-15 at 21.10.40_c9a6f9cf.jpg" alt="Logo JLF & Co. Laundry">
+                <h1>JLF & Co. Laundry</h1>
+            </div>
+            
+            <ul id="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="layanan.html">Layanan</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="testimoni.html" class="active">Testimoni</a></li>
+                <li><a href="akun.html" id="login-link">Login</a></li>
+                <li><a href="register.html" class="btn-primary" id="register-link">Daftar</a></li>
+            </ul>
+
+            <div class="hamburger-menu" id="hamburger-toggle">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-title">
+            <h2>Apa Kata Pelanggan Kami</h2>
+            <p>Kepuasan Anda adalah prioritas nomor satu kami.</p>
+        </section>
+        
+        <section class="content" id="form-testimoni-container">
+            <h3>Tulis Testimoni Anda</h3>
+            <form class="form-layout" id="form-testimoni">
+                <div class="form-group">
+                    <label for="testimoni-teks">Komentar Anda:</label>
+                    <textarea id="testimoni-teks" name="komentar" required placeholder="Bagaimana pengalaman Anda dengan layanan kami?"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Kirim Testimoni</button>
+            </form>
+        </section>
+        <section class="content" id="daftar-testimoni">
+            
+            <blockquote>
+                <p>"Pelayanannya luar biasa! Benar-benar bersih seperti baru. Sesuai dengan slogan 'Standar Kebersihan Raja'."</p>
+                <cite>- Bapak Budi, Pelanggan Setia</cite>
+            </blockquote>
+
+            <blockquote>
+                <p>"Awalnya ragu untuk dry cleaning jas mahal di sini. Ternyata hasilnya memuaskan! Tidak ada noda sama sekali."</p>
+                <cite>- Ibu Anita, Pelanggan Baru</cite>
+            </blockquote>
+            
+            </section>
+        </main>
+
+    <footer>
+        <p>&copy; 2025 JLF & Co. Laundry. Semua Hak Dilindungi.</p>
+    </footer>
+    
+    <script src="script.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ambil elemen-elemen penting
+            const form = document.getElementById('form-testimoni');
+            const textarea = document.getElementById('testimoni-teks');
+            const daftarTestimoni = document.getElementById('daftar-testimoni');
+            
+            // Ambil nama user yang sedang login
+            const namaUser = localStorage.getItem('namaUserLoggedIn') || 'Pelanggan';
+
+            // --- FUNGSI UNTUK MENAMPILKAN TESTIMONI DI HALAMAN ---
+            function tambahTestimoniKeDOM(nama, teks) {
+                const blockquote = document.createElement('blockquote');
+                const p = document.createElement('p');
+                p.textContent = `"${teks}"`; // Tambah tanda kutip
+                const cite = document.createElement('cite');
+                cite.textContent = `- ${nama}`; // Tampilkan nama pengirim
+                
+                blockquote.appendChild(p);
+                blockquote.appendChild(cite);
+                
+                // Tambahkan testimoni baru di paling atas
+                daftarTestimoni.prepend(blockquote);
+            }
+
+            // --- LOGIKA 1: MUAT TESTIMONI YANG TERSIMPAN ---
+            // Ambil data dari localStorage, atau buat array kosong jika tidak ada
+            const testimoniTersimpan = JSON.parse(localStorage.getItem('daftarTestimoni')) || [];
+            
+            // Loop data yang tersimpan dan tampilkan ke halaman (dari yang terbaru)
+            testimoniTersimpan.slice().reverse().forEach(item => {
+                tambahTestimoniKeDOM(item.nama, item.teks);
+            });
+
+            // --- LOGIKA 2: SAAT FORM DIKIRIM ---
+            form.addEventListener('submit', (e) => {
+                e.preventDefault(); // Mencegah halaman refresh
+                const teksKomentar = textarea.value;
+
+                if (teksKomentar.trim() === '') {
+                    alert('Komentar tidak boleh kosong.');
+                    return;
+                }
+
+                // 1. Tampilkan langsung di halaman ("Logika Muncul")
+                tambahTestimoniKeDOM(namaUser, teksKomentar);
+
+                // 2. Simpan ke localStorage
+                const testimoniBaru = { nama: namaUser, teks: teksKomentar };
+                testimoniTersimpan.push(testimoniBaru); // Tambahkan ke array
+                localStorage.setItem('daftarTestimoni', JSON.stringify(testimoniTersimpan)); // Simpan kembali
+
+                // 3. Bersihkan form dan beri notifikasi
+                textarea.value = '';
+                alert('Terima kasih atas testimoni Anda!');
+            });
+        });
+    </script>
+</body>
+</html>
